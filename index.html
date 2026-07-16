@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Software Engineer Journey Tracker</title>
+<style>
+:root{color-scheme:light;
+--bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--mut:#6b7280;--line:#e5e7eb;
+--brand:#2563eb;--brand2:#1e40af;--ok:#16a34a;--okbg:#dcfce7;--warn:#d97706;--accent:#7c3aed;
+--r:12px;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 18px 80px}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tab{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut)}
+.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid{display:grid;gap:14px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.stat{font-size:28px;font-weight:700;line-height:1}
+.stat small{font-size:13px;color:var(--mut);font-weight:500}
+.lbl{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.bar{height:9px;background:#eef0f3;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width .4s}
+.page{display:none}.page.on{display:block}
+.lvl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.lvl>header{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.lvl h3{margin:0;font-size:15px;flex:1}
+.lvl .pct{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+.chip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#eef2ff;color:var(--brand2)}
+.chip.done{background:var(--okbg);color:var(--ok)}
+.minibar{height:6px;width:90px;background:#eef0f3;border-radius:99px;overflow:hidden}
+.minibar>i{display:block;height:100%;background:var(--ok);width:0}
+.body{display:none;padding:0 16px 12px;border-top:1px solid var(--line)}
+.lvl.open .body{display:block}
+.topic{padding:10px 0;border-bottom:1px dashed var(--line)}
+.topic:last-child{border-bottom:none}
+.topic .th{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 24px}
+.steps label{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:4px;background:#f3f4f6;padding:3px 8px;border-radius:6px;cursor:pointer;user-select:none}
+.steps input{margin:0}
+.topic input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--brand)}
+.roles{margin:6px 0 0 24px;font-size:12px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+input[type=text],input[type=date],input[type=number],select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
+.btn{background:var(--brand);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:4px 9px;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>div{flex:1;min-width:120px}
+.muted{color:var(--mut)}
+.readycard{border-left:4px solid var(--accent)}
+.readycard h4{margin:0 0 6px}
+.tag{display:inline-block;font-size:11px;background:#f3f4f6;border-radius:6px;padding:2px 7px;margin:2px 3px 0 0}
+.tag.have{background:var(--okbg);color:var(--ok)}
+.flex{display:flex;gap:14px;flex-wrap:wrap}
+.flex>div{flex:1;min-width:240px}
+.stbtn{background:none;border:none;color:#ef4444;cursor:pointer;font-size:12px}
+.empty{color:var(--mut);font-size:13px;padding:14px 0;text-align:center}
+.footer{margin-top:24px;text-align:center}
+h2.sec{font-size:16px;margin:22px 0 10px}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🚀 AI Software Engineer — Journey Tracker</h1>
+  <div class="sub">Mastery over speed · Consistency over intensity · 3–4 focused hrs/day. Progress saves automatically on this device.</div>
+
+  <div class="tabs">
+    <div class="tab on" data-p="dash">Dashboard</div>
+    <div class="tab" data-p="curr">Curriculum</div>
+    <div class="tab" data-p="log">Daily Log</div>
+    <div class="tab" data-p="jobs">Job Applications</div>
+    <div class="tab" data-p="roles">Role Readiness</div>
+  </div>
+
+  <section class="page on" id="dash">
+    <div class="grid cards">
+      <div class="card"><div class="lbl">Overall Mastery</div><div class="stat" id="s-overall">0<small>%</small></div><div class="bar"><i id="b-overall"></i></div></div>
+      <div class="card"><div class="lbl">Levels Complete</div><div class="stat" id="s-levels">0<small>/10</small></div></div>
+      <div class="card"><div class="lbl">Current Streak</div><div class="stat" id="s-streak">0<small> days</small></div></div>
+      <div class="card"><div class="lbl">Hours Logged</div><div class="stat" id="s-hours">0<small> h</small></div></div>
+      <div class="card"><div class="lbl">GitHub Commits</div><div class="stat" id="s-commits">0</div></div>
+      <div class="card"><div class="lbl">Job Applications</div><div class="stat" id="s-apps">0</div></div>
+    </div>
+
+    <h2 class="sec">Level progress</h2>
+    <div class="card"><div id="dash-levels"></div></div>
+
+    <h2 class="sec">This week</h2>
+    <div class="card">
+      <div class="flex">
+        <div><div class="lbl">Days studied (last 7)</div><div class="stat" id="s-week-days">0<small>/7</small></div></div>
+        <div><div class="lbl">Hours (last 7)</div><div class="stat" id="s-week-hours">0<small> h</small></div></div>
+        <div><div class="lbl">Apps sent (last 7)</div><div class="stat" id="s-week-apps">0</div><div class="hint">Target ≈ 25/wk (5/day)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="curr">
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn ghost sm" id="expandAll">Expand all</button>
+      <button class="btn ghost sm" id="collapseAll">Collapse all</button>
+      <span class="muted" style="align-self:center;font-size:12px">Tick the 8 mastery steps per topic: Theory · Internals · Syntax · Implementation · Exercises · Mini-Project · Interview Qs · Revision</span>
+    </div>
+    <div id="levels"></div>
+  </section>
+
+  <section class="page" id="log">
+    <div class="card">
+      <h3 style="margin-top:0">Log today's Thread-1 work</h3>
+      <div class="row">
+        <div><label class="lbl">Date</label><input type="date" id="lg-date"></div>
+        <div><label class="lbl">Hours studied</label><input type="number" step="0.5" min="0" id="lg-hours" placeholder="3.5"></div>
+        <div><label class="lbl">GitHub commits</label><input type="number" min="0" id="lg-commits" placeholder="2"></div>
+        <div><label class="lbl">Apps sent</label><input type="number" min="0" id="lg-apps" placeholder="5"></div>
+        <div style="flex:2"><label class="lbl">What did you learn / build?</label><input type="text" id="lg-note" placeholder="FastAPI path params + built mini CRUD"></div>
+        <div style="flex:0"><button class="btn" id="lg-save">Save</button></div>
+      </div>
+      <div class="hint">Thread 2 (freelance) &amp; Thread 3 (creative) stay flexible — no rigid schedule. Just protect a little daily time for filmmaking.</div>
+    </div>
+    <h2 class="sec">History</h2>
+    <div class="card"><table><thead><tr><th>Date</th><th>Hrs</th><th>Commits</th><th>Apps</th><th>Notes</th><th></th></tr></thead><tbody id="log-rows"></tbody></table><div class="empty" id="log-empty">No entries yet — log your first day above.</div></div>
+  </section>
+
+  <section class="page" id="jobs">
+    <div class="card">
+      <h3 style="margin-top:0">Add application</h3>
+      <div class="row">
+        <div><label class="lbl">Company</label><input type="text" id="jb-co"></div>
+        <div><label class="lbl">Role</label><input type="text" id="jb-role" placeholder="Python Developer"></div>
+        <div><label class="lbl">Date</label><input type="date" id="jb-date"></div>
+        <div><label class="lbl">Status</label><select id="jb-status"><option>Applied</option><option>Screening</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></div>
+        <div style="flex:0"><button class="btn" id="jb-save">Add</button></div>
+      </div>
+    </div>
+    <h2 class="sec">Pipeline</h2>
+    <div class="card"><table><thead><tr><th>Company</th><th>Role</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="job-rows"></tbody></table><div class="empty" id="job-empty">No applications yet. Aim for ~5 well-targeted apps/day once you're role-ready.</div></div>
+  </section>
+
+  <section class="page" id="roles">
+    <p class="muted" style="font-size:13px">Only roles expected to stay in demand through your learning timeline are listed. <b style="color:#d97706">BRIDGE</b> = get hired sooner using your existing experience · <b style="color:#16a34a">DURABLE</b> = evergreen, still booming when you finish · <b style="color:#7c3aed">END GOAL</b>. A card turns <b>green</b> once you've mastered its required levels.</p>
+    <div id="role-cards" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+  </section>
+
+  <div class="footer"><button class="btn ghost sm" id="reset">Reset all progress</button></div>
+</div>
+
+<script>
+const CURRICULUM=[
+ {id:0,name:"Level 0 · Developer Foundations",topics:["Computer Architecture","Operating Systems","Processes","Threads","Memory","Terminal","Internet","HTTP","DNS","APIs","Git","GitHub","Markdown","VS Code"]},
+ {id:1,name:"Level 1 · Python Fundamentals",topics:["Variables & Types","Operators","Strings","Control Flow","Loops","Functions","Data Structures (list/dict/set/tuple)","Comprehensions","Error Handling","File I/O","Modules & Packages"]},
+ {id:2,name:"Level 2 · Advanced Python",topics:["OOP","Dunder Methods","Decorators","Generators & Iterators","Context Managers","Typing","Virtualenv & pip","Async / asyncio","Testing (pytest)","Standard Library Deep Dive"]},
+ {id:3,name:"Level 3 · SQL",topics:["Relational Model","SELECT & Filtering","Joins","Aggregations & GROUP BY","Subqueries","Window Functions","Indexes","Transactions","Schema Design & Normalization"]},
+ {id:4,name:"Level 4 · Git & GitHub",topics:["Git Internals","Branching","Merge vs Rebase","Pull Requests","Conflict Resolution","Git Workflows","GitHub Actions Basics","Open-source Contribution"]},
+ {id:5,name:"Level 5 · Backend Development",topics:["HTTP & REST Principles","FastAPI Basics","Path/Query/Body","Pydantic Models","Authentication","JWT","PostgreSQL","SQLAlchemy ORM","Migrations (Alembic)","Error Handling & Middleware"]},
+ {id:6,name:"Level 6 · Frontend Essentials",topics:["HTML","CSS & Flexbox/Grid","JavaScript Fundamentals","DOM & Events","Fetch / Async JS","React Basics","Hooks","State & Props","Next.js Basics","Calling APIs from Frontend"]},
+ {id:7,name:"Level 7 · AI Development",topics:["Prompt Engineering","OpenAI API","Gemini API","Embeddings","Vector Databases","RAG","LangChain","Model Context Protocol (MCP)","AI Agents","Evaluation & Guardrails"]},
+ {id:8,name:"Level 8 · Automation",topics:["Playwright","Selenium","n8n","Webhooks","Scheduling / Cron","Automation Workflows"]},
+ {id:9,name:"Level 9 · Deployment",topics:["Linux Basics","Docker","Docker Compose","CI/CD","GitHub Actions","Cloud Basics (AWS/GCP)","Environment & Secrets","Monitoring & Logs"]}
+];
+const STEPS=["Theory","Internals","Syntax","Impl","Exercises","Mini-Project","Interview","Revision"];
+// tier: "bridge" = get hired sooner using existing experience | "durable" = still booming when you finish | "goal" = end target
+const ROLES=[
+ {name:"AI/LLM Operations Engineer",need:[1,3,7],tier:"bridge",desc:"Uses your existing RLHF / LLM-eval / data-ops experience. Fastest way back into a paid seat — treat as a stepping stone, not the destination.",dur:"Bridge role — commoditizing over time, so don't stop here."},
+ {name:"Python Developer",need:[1,2],tier:"durable",desc:"Core + advanced Python, some SQL & Git.",dur:"Evergreen. Python demand is stable and language-agnostic skills transfer everywhere."},
+ {name:"AI Data Analyst",need:[1,3],tier:"durable",desc:"Python + SQL + data storytelling, boosted by AI tools (L7). Matches your Data Science degree.",dur:"Strong & durable — BLS projects ~23% growth to 2032; AI augments analysts, doesn't replace them."},
+ {name:"Automation Engineer",need:[1,2,8],tier:"durable",desc:"Python + Playwright/Selenium/n8n workflows.",dur:"Durable when Python-backed (avoid pure no-code positioning)."},
+ {name:"Backend Developer",need:[1,2,3,4,5],tier:"durable",desc:"Python, SQL, Git, FastAPI, DB & auth.",dur:"Highest-volume durable role — every AI product needs APIs & data pipelines."},
+ {name:"AI Application Developer",need:[1,2,5,6,7],tier:"durable",desc:"Backend + light frontend + AI APIs/RAG.",dur:"Durable — companies shipping AI features need full-app builders."},
+ {name:"Generative AI Engineer",need:[1,2,5,7],tier:"durable",desc:"Strong Python/backend + RAG, agents, embeddings.",dur:"Booming — agentic/GenAI listings growing fastest, deep skills hard to automate."},
+ {name:"AI Software Engineer 🎯",need:[1,2,3,4,5,6,7,9],tier:"goal",desc:"The end goal: full-stack + AI + deployment.",dur:"Highest-value durable target — demand exploding, severe talent shortage."}
+];
+
+const KEY="ai_swe_tracker_v1";
+let DB=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(DB));render()}
+DB.steps=DB.steps||{}; DB.logs=DB.logs||[]; DB.jobs=DB.jobs||[];
+function skey(l,t,s){return l+"|"+t+"|"+s}
+function isStep(l,t,s){return !!DB.steps[skey(l,t,s)]}
+function topicPct(l,ti){let d=0;for(let s=0;s<STEPS.length;s++)if(isStep(l,ti,s))d++;return d/STEPS.length}
+function levelPct(l){let sum=0;const L=CURRICULUM.find(x=>x.id===l);L.topics.forEach((_,ti)=>sum+=topicPct(l,ti));return sum/L.topics.length}
+function levelDone(l){return levelPct(l)>=0.999}
+function overallPct(){let s=0;CURRICULUM.forEach(L=>s+=levelPct(L.id));return s/CURRICULUM.length}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(t.dataset.p).classList.add('on');
+});
+
+function renderLevels(){
+  const wrap=document.getElementById('levels');wrap.innerHTML='';
+  CURRICULUM.forEach(L=>{
+    const pct=Math.round(levelPct(L.id)*100);
+    const div=document.createElement('div');div.className='lvl'+(DB['open'+L.id]?' open':'');
+    div.innerHTML=`<header>
+      <span class="chip ${levelDone(L.id)?'done':''}">${levelDone(L.id)?'✓ Done':'L'+L.id}</span>
+      <h3>${L.name}</h3>
+      <div class="minibar"><i style="width:${pct}%"></i></div>
+      <span class="pct">${pct}%</span>
+    </header><div class="body"></div>`;
+    const body=div.querySelector('.body');
+    L.topics.forEach((t,ti)=>{
+      const tp=document.createElement('div');tp.className='topic';
+      const tpct=Math.round(topicPct(L.id,ti)*100);
+      tp.innerHTML=`<div class="th"><input type="checkbox" ${tpct===100?'checked':''} data-all="${L.id}:${ti}"><span>${t}</span><span class="muted" style="font-size:11px">${tpct}%</span></div>
+      <div class="steps">${STEPS.map((s,si)=>`<label><input type="checkbox" ${isStep(L.id,ti,si)?'checked':''} data-step="${L.id}:${ti}:${si}">${s}</label>`).join('')}</div>`;
+      body.appendChild(tp);
+    });
+    div.querySelector('header').onclick=()=>{DB['open'+L.id]=!DB['open'+L.id];save()};
+    wrap.appendChild(div);
+  });
+  wrap.querySelectorAll('[data-step]').forEach(cb=>cb.onclick=e=>{e.stopPropagation();
+    const p=cb.dataset.step.split(':').map(Number);DB.steps[skey(p[0],p[1],p[2])]=cb.checked;save();});
+  wrap.querySelectorAll('[data-all]').forEach(cb=>cb.onclick=e=>{e.stopPropagation();
+    const p=cb.dataset.all.split(':').map(Number);
+    for(let s=0;s<STEPS.length;s++)DB.steps[skey(p[0],p[1],s)]=cb.checked;save();});
+}
+document.getElementById('expandAll').onclick=()=>{CURRICULUM.forEach(L=>DB['open'+L.id]=true);save()};
+document.getElementById('collapseAll').onclick=()=>{CURRICULUM.forEach(L=>DB['open'+L.id]=false);save()};
+
+function renderDash(){
+  const op=Math.round(overallPct()*100);
+  document.getElementById('s-overall').innerHTML=op+'<small>%</small>';
+  document.getElementById('b-overall').style.width=op+'%';
+  document.getElementById('s-levels').innerHTML=CURRICULUM.filter(L=>levelDone(L.id)).length+'<small>/10</small>';
+  const hrs=DB.logs.reduce((a,b)=>a+(+b.hours||0),0);
+  const com=DB.logs.reduce((a,b)=>a+(+b.commits||0),0);
+  document.getElementById('s-hours').innerHTML=hrs+'<small> h</small>';
+  document.getElementById('s-commits').textContent=com;
+  document.getElementById('s-apps').textContent=DB.jobs.length;
+  document.getElementById('s-streak').innerHTML=streak()+'<small> days</small>';
+  const wk=DB.logs.filter(l=>daysAgo(l.date)<7);
+  document.getElementById('s-week-days').innerHTML=new Set(wk.map(l=>l.date)).size+'<small>/7</small>';
+  document.getElementById('s-week-hours').innerHTML=wk.reduce((a,b)=>a+(+b.hours||0),0)+'<small> h</small>';
+  document.getElementById('s-week-apps').textContent=DB.jobs.filter(j=>daysAgo(j.date)<7).length;
+  const dl=document.getElementById('dash-levels');dl.innerHTML='';
+  CURRICULUM.forEach(L=>{const p=Math.round(levelPct(L.id)*100);
+    dl.insertAdjacentHTML('beforeend',`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${L.name}</span><span class="muted">${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`);});
+}
+function daysAgo(d){return (Date.now()-new Date(d+'T00:00').getTime())/864e5}
+function streak(){const set=new Set(DB.logs.map(l=>l.date));if(!set.size)return 0;
+  let s=0;let cur=new Date();cur.setHours(0,0,0,0);
+  for(let i=0;i<3650;i++){const ds=cur.toISOString().slice(0,10);
+    if(set.has(ds)){s++;cur.setDate(cur.getDate()-1);}
+    else if(i===0){cur.setDate(cur.getDate()-1);}
+    else break;}
+  return s;}
+
+document.getElementById('lg-date').value=new Date().toISOString().slice(0,10);
+document.getElementById('lg-save').onclick=()=>{
+  const e={date:document.getElementById('lg-date').value,hours:document.getElementById('lg-hours').value,
+    commits:document.getElementById('lg-commits').value,apps:document.getElementById('lg-apps').value,
+    note:document.getElementById('lg-note').value};
+  if(!e.date)return;DB.logs.push(e);
+  ['lg-hours','lg-commits','lg-apps','lg-note'].forEach(id=>document.getElementById(id).value='');
+  save();};
+function renderLogs(){
+  const tb=document.getElementById('log-rows');tb.innerHTML='';
+  const sorted=[...DB.logs].sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('log-empty').style.display=sorted.length?'none':'block';
+  sorted.forEach(l=>{const i=DB.logs.indexOf(l);
+    tb.insertAdjacentHTML('beforeend',`<tr><td>${l.date}</td><td>${l.hours||0}</td><td>${l.commits||0}</td><td>${l.apps||0}</td><td>${l.note||''}</td><td><button class="stbtn" data-del="${i}">✕</button></td></tr>`);});
+  tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{DB.logs.splice(+b.dataset.del,1);save();});
+}
+
+document.getElementById('jb-date').value=new Date().toISOString().slice(0,10);
+document.getElementById('jb-save').onclick=()=>{
+  const j={co:document.getElementById('jb-co').value,role:document.getElementById('jb-role').value,
+    date:document.getElementById('jb-date').value,status:document.getElementById('jb-status').value};
+  if(!j.co)return;DB.jobs.push(j);document.getElementById('jb-co').value='';document.getElementById('jb-role').value='';save();};
+function renderJobs(){
+  const tb=document.getElementById('job-rows');tb.innerHTML='';
+  const sorted=[...DB.jobs].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  document.getElementById('job-empty').style.display=sorted.length?'none':'block';
+  const col={Applied:'#6b7280',Screening:'#d97706',Interview:'#2563eb',Offer:'#16a34a',Rejected:'#ef4444'};
+  sorted.forEach(j=>{const i=DB.jobs.indexOf(j);
+    tb.insertAdjacentHTML('beforeend',`<tr><td>${j.co}</td><td>${j.role||''}</td><td>${j.date||''}</td><td><span style="color:${col[j.status]||'#6b7280'};font-weight:600">${j.status}</span></td><td><button class="stbtn" data-jdel="${i}">✕</button></td></tr>`);});
+  tb.querySelectorAll('[data-jdel]').forEach(b=>b.onclick=()=>{DB.jobs.splice(+b.dataset.jdel,1);save();});
+}
+
+function renderRoles(){
+  const wrap=document.getElementById('role-cards');wrap.innerHTML='';
+  const badge={bridge:['BRIDGE','#d97706'],durable:['DURABLE','#16a34a'],goal:['END GOAL','#7c3aed']};
+  ROLES.forEach(r=>{const ready=r.need.every(l=>levelDone(l));
+    const tags=r.need.map(l=>`<span class="tag ${levelDone(l)?'have':''}">L${l}${levelDone(l)?' ✓':''}</span>`).join('');
+    const b=badge[r.tier];
+    wrap.insertAdjacentHTML('beforeend',`<div class="card readycard" style="border-left-color:${ready?'var(--ok)':b[1]}">
+      <div class="chip ${ready?'done':''}" style="float:right">${ready?'READY TO APPLY':'In progress'}</div>
+      <span class="tag" style="background:${b[1]}22;color:${b[1]};font-weight:700">${b[0]}</span>
+      <h4 style="margin-top:6px">${r.name}</h4>
+      <div class="muted" style="font-size:12px;margin-bottom:6px">${r.desc}</div>
+      <div style="font-size:11px;color:${b[1]};margin-bottom:8px">📈 ${r.dur}</div>
+      <div>${tags}</div></div>`);});
+}
+
+document.getElementById('reset').onclick=()=>{if(confirm('Erase ALL progress on this device?')){DB={steps:{},logs:[],jobs:[]};save();}};
+
+function render(){renderLevels();renderDash();renderLogs();renderJobs();renderRoles();}
+render();
+</script>
+</body>
+</html>
